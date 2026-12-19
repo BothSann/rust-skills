@@ -9,19 +9,21 @@
 A Breaks finding needs a failing test, a criterion, a compiler or clippy error, or a project rule. A Style finding without a rule or clippy lint is optional.
 
 ## Check and fix
-Fix only what the review found. Show a `File:line | Was | Now | Why` table, then rerun the checks.
+Fix confirmed problems within scope. Leave optional style changes to the owner unless requested. Show a `File:line | Was | Now | Why` table, then rerun the checks.
 
 ## Rust checklist
-| Smell | Better |
+Review the changed code against all eight sections of [Rust engineering decisions](rust-quality.md). Report only relevant findings. For each, point to a specific input, caller or operation, explain the consequence and give the smallest useful change.
+
+| Area | Review question |
 |---|---|
-| `.unwrap()` / `.expect()` on input, a query, or anything that can fail at runtime | `?`, or `match` with a real error/404 |
-| `.clone()` just to silence the borrow checker | borrow `&` and explain why the borrow works |
-| `String` parameter that's only read | `&str` |
-| `&Vec<T>` parameter | `&[T]` |
-| `if let Some(x) = a { x } else { return ... }` | `let Some(x) = a else { return ... };` |
-| index loop `for i in 0..v.len()` | `for item in &v` or an iterator |
-| `mut` that never changes | drop `mut` (the compiler warns) |
-| vague names (`data`, `process`, `handle_it`) | domain names (`post`, `publish`) |
+| Idiomatic Rust | Do the types, branches and iteration express the intended cases? |
+| Clean code | Can the reader identify the rule, units and side effects from the names and structure? |
+| Error handling | Can valid absence, bad input and operational failure be distinguished where needed? |
+| Ownership and borrowing | Who needs the value next, and does a move, borrow or copy meet that need? |
+| Performance | What work repeats as input grows, and what evidence supports the claim? |
+| Architecture | Does the rule live with the code responsible for enforcing it? |
+| Public API design | Can an external caller use the documented interface without relying on implementation details? Would existing calls still compile and behave as promised? |
+| Async Rust | What can block, what survives cancellation, who observes task errors, and can a lock prevent progress? |
 
 ## App checklist
 | Area | Check |
