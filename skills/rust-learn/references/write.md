@@ -20,6 +20,8 @@ Reuse it if it exists: `git -C <refPath> checkout --detach <owner HEAD>`, then c
 3. `.cargo/config.toml` shares the `build-dir`, so the worktree build reuses compiled crates. Run `npm install` in the worktree only if the lesson touches `.tsx`.
 
 ## 3. Build and prove
+Before finalizing the answer key, review all eight areas in rust-quality.md. Trace a caller through the solution, including any failure path. In the guide, explain one relevant choice at the step that introduces it. Use a concrete consequence, such as whether the caller can reuse a value. Keep tests focused on observable requirements.
+
 1. Run the existing tests first; record baseline failures.
 2. Write the solution at the same paths the guide will use, with the same `laravel make:*` commands the guide teaches. Read what each generator created.
 3. Write the tests, one per acceptance criterion and each refusal. App: HTTP feature tests in `tests/<resource>.rs` per `testing-laravel-rust-apps`. Rust: `tests/lNN_slug.rs` with `use rust_basics::lNN_slug::*;` and tests named `<what>`.

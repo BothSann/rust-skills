@@ -20,7 +20,7 @@ Needs Rust (`cargo`) and Git. The app track also needs a Laravel for Rust projec
 
 | Track | Where | Lessons |
 |---|---|---|
-| **Rust**: plain Rust, no framework | a small `rust-basics` library crate | 10, from `let` to `async`, 15 to 30 minutes each |
+| **Rust**: plain Rust, no framework | a small `rust-basics` library crate | setup plus 15 lessons, from `let` to shared state in async Rust |
 | **App**: Laravel for Rust | your Laravel for Rust project | 10, from a test database to author-only edits, 30 to 60 minutes each |
 
 Rust ideas are taught just in time: each app lesson teaches the one Rust idea it needs, and suggests the matching Rust lesson without making you do it first. Both tracks add to one cheat sheet, `learn/rust-concepts.md`.

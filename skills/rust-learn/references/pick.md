@@ -21,6 +21,11 @@ The lists are a default order, not a cage. The owner may reorder, skip, or ask f
 | 08 | traits | `trait`, `impl Trait for`, `#[derive(Debug, Clone, PartialEq)]` | `Summary` trait on posts |
 | 09 | modules | `mod`, `use`, `pub`, files as modules | split posts into a module |
 | 10 | async | `async fn`, `.await`, why the framework is async | fake "load post" with `tokio` |
+| 11 | public_api | Public interface conventions | expose a PostTitle getter and consuming conversion, test as an external caller |
+| 12 | concurrency | Concurrent polling | join independent post and tag loads using a barrier to prove overlap |
+| 13 | cancellation | Dropping a future | race a pending request against shutdown and verify cleanup |
+| 14 | blocking | Blocking work on a separate thread | run a synchronous parser with spawn_blocking and observe its result |
+| 15 | shared_state | Lock scope | update a view count from two tasks and release the guard before notifying |
 
 Rust-track files: `src/lNN_slug.rs`, declared in `src/lib.rs` with `pub mod lNN_slug;`. Tests in `tests/lNN_slug.rs`, written by the agent. Check: `cargo test --test lNN_slug`.
 Later, on request only: lifetimes, generics in depth, `Box`/`Rc`, error enums with `thiserror`.
