@@ -45,4 +45,4 @@ Only these, each limited to its scope. Each one gets the same walkthrough as a l
 App gates add `npm run types:check` when the lesson touched `.tsx`.
 
 ## Voice
-Plain everyday English. Explain each new word once, with a real example from this project. One idea per reply. No praise, no filler.
+Plain everyday English around the real technical terms. Simple words explain a term; they never replace it. Name each concept as in [teach.md](teach.md#technical-terms), explain it once with a real example from this project, then keep using the term. One idea per reply. No praise, no filler.

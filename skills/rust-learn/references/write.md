@@ -31,7 +31,8 @@ Before finalizing the answer key, review all eight areas in rust-quality.md. Tra
 ## 4. Write the docs in `learn/NN-slug/`
 1. `GUIDE.md` and the lesson README from [templates.md](templates.md). Guide code is copied from tested files.
 2. First-seen Rust ideas go into the cheat sheet in the Rust home, `<rustHome>/learn/rust-concepts.md` (format in teach.md). Check headings first with `grep "^## "`.
-3. More than 8 steps: split the ticket. Never cut teaching to fit.
+3. Read the finished guide against teach.md#technical-terms: every concept in the code has its term named at first use, and listed under "Key terms" in the lesson README.
+4. More than 8 steps: split the ticket. Never cut teaching to fit.
 
 ## 5. Start the lesson
 1. Copy the lesson's test files into the owner's project now, or at the step named in the guide (see 3.4). Never overwrite a changed file; show a diff.

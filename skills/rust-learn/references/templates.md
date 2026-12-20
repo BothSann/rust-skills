@@ -24,9 +24,9 @@ Cheat sheet: <rustHome>/learn/rust-concepts.md
 ## Goal
 <What works after this lesson.>
 
-## New words
-| Word | Plain meaning |
-|---|---|
+## Key terms
+| Term | Plain meaning | In this lesson's code |
+|---|---|---|
 
 ## Steps
 | Step | Work | Who |
@@ -54,12 +54,12 @@ GET /posts → route (src/routes/web.rs) → handler (src/http/handlers/posts.rs
 ```
 
 ## Rust idea of the day
-<3 lines max: the idea, an everyday picture, and the matching Rust lesson if any.>
+<3 lines max: the idea by its technical name, its plain meaning, an everyday picture, and the matching Rust lesson if any.>
 
 ## Step N: <one command, file or change> (~N min)
 Goal: <one line>
 
-<Opener: one plain line saying what this code is.> **New idea: <name>.**
+<Opener: one plain line saying what this code is.> **New idea: <technical term>.** <Its plain meaning.>
 
 Type this in `<path>`:  (or "Run this:", or "Agent writes `<path>`:")
 ```rust
@@ -67,7 +67,7 @@ Type this in `<path>`:  (or "Run this:", or "Agent writes `<path>`:")
 ```
 
 1. **The imports** — <what each `use` brings in, one item>
-2. **`<a line>`** — <what it does>.
+2. **`<a line>`** — **<technical term>**: <what it does, in plain words>.
    - Why: <why it's there>
    - Remember: <what from step N this uses>
    - Trap: <the real compiler error or bug if it's wrong, quoted>
@@ -80,6 +80,7 @@ You should see: <expected output, e.g. `test l03_summary ... ok`>
 
 Writing rules:
 - Walk through every line after the code; group boring lines (imports, closing braces). Never skip a line silently.
+- Name every programming concept the code shows by its technical term, then explain it simply (teach.md#technical-terms). Never drop a term to keep the text simple.
 - What, then why. Add a Trap only when there's a real error to name; quote the compiler's first line, e.g. ``error[E0382]: borrow of moved value: `post` ``.
 - At least one real value per step: a request, a status, a struct field, a test name.
 - One everyday picture per new idea, reused whenever it comes back (ownership = one owner holds the book; borrowing = lending it, you get it back).

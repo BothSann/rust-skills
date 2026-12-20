@@ -20,7 +20,7 @@ Passes: one line saying what now works ("`GET /posts` now lists posts"). Fails: 
 Read only that step's section of `GUIDE.md` (`grep -n "^## Step" GUIDE.md`, then that range). Give:
 - "Step N of M: <title>" and its Goal.
 - "Type the code in `learn/NN-slug/GUIDE.md`, step N." Don't paste the code unless asked.
-- The opener with its new idea, and the "In short" line. A first-seen Rust idea also links its cheat-sheet heading.
+- The opener with its new idea, by its technical term and plain meaning, and the "In short" line. A first-seen Rust idea also links its cheat-sheet heading.
 - Run, and You should see.
 - The cue: **done** or **check**.
 

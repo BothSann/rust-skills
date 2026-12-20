@@ -2,10 +2,36 @@
 
 Show the idea in plain Rust first when it helps, then what the framework adds. Use this project's names and real output.
 
+## Technical terms
+Teach the idea and its name together, so the owner can read docs, search, and talk to other programmers.
+1. Give the term in bold, then its plain meaning, then point at the exact code: "**Constructor**: a function that creates a new value. Here it is `Account::new`."
+2. Add a picture after the term when it helps. A picture never stands in for the term.
+3. Name the general programming concept and the Rust term when they differ, and say how. Example: `new` is a constructor by convention only; to Rust it is an ordinary associated function.
+4. Name the exact piece of code. In `fn new(..) -> Self { Self { id, owner } }`, `new` is the constructor, `Self { .. }` is the struct literal (struct expression), and the value it creates is the instance.
+5. After the first explanation, use the same term every time. No synonyms such as "form" or "box" for `struct` or field.
+6. Check an unsure term in the Rust Reference or the Rust Book. Never invent one.
+
+Terms to name when the code first shows them:
+
+| Code | Terms |
+|---|---|
+| `struct`, `impl` | struct (custom type), field, instance, implementation block |
+| `fn new() -> Self` | constructor, associated function, return type |
+| `Self { id, owner }` | struct literal, field init shorthand |
+| `fn id(&self)` | method, receiver, getter |
+| `fn f(x: u32)`, `f(1)` | parameter, argument, function signature |
+| private fields, `pub` | encapsulation, visibility |
+| last line without `;` | expression, statement, tail expression |
+| `&`, `&mut` | borrowing, shared reference, mutable reference, mutation |
+| passing a `String` | ownership, move |
+| `enum`, `match` | variant, pattern matching, exhaustiveness |
+| `trait`, `<T>`, `dyn` | trait (like an interface), generics, trait bound, polymorphism, static and dynamic dispatch |
+| `todo!()`, `println!` | macro |
+
 ## Compiler errors
 The compiler is the main tutor; translate it.
 1. Quote the first error line and its code, e.g. `error[E0382]: borrow of moved value: post`.
-2. Cause, in one plain sentence ("`post` was given away on line 12, so line 14 can't use it").
+2. Cause, in one plain sentence that names the concept ("`post` was **moved** (given away) on line 12, so line 14 can't use it").
 3. The smallest fix, as a few lines of diff.
 4. Why the fix works, using the idea's picture.
 5. A check command and what it should print.
@@ -17,6 +43,8 @@ No hint ladder. One error at a time, the first one; later errors are often cause
 
 ````markdown
 ## Borrowing (`&`)
+**Terms**: borrowing, shared reference (`&`), mutable reference (`&mut`)
+
 **What it is**
 - Using a value without taking it; the owner keeps it
 
